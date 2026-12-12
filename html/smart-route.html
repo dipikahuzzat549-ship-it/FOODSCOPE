@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174f3b">
+  <meta name="description" content="Build a sample dining route around your start point, destination and food preferences.">
+  <title>Smart Route — DineMap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/smart-route.css">
+</head>
+<body class="page-smart-route">
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="DineMap home"><span class="brand-mark">◉</span><span>DineMap</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="navLinks">
+        <a href="explore.html">Explore</a><a href="nearby.html">Nearby</a><a href="far-nearby.html">Far Nearby</a><a href="explore-india.html">Explore India</a><a href="budget-finder.html">Budget Finder</a><a href="smart-route.html">Smart Route</a><a href="ai-assistant.html">AI Assistant</a>
+      </div>
+      <div class="nav-actions"><button class="btn btn-quiet" type="button" data-auth="signin">Sign In</button><button class="btn btn-primary btn-small" type="button" data-auth="signup">Get Started</button><button class="avatar" type="button" aria-label="Sign in" data-auth="signin">♙</button></div>
+    </nav>
+  </header>
+  <main class="dm-page-main">
+
+    <section class="dm-page-hero"><div class="container"><p class="dm-kicker">YOUR JOURNEY, WELL PLANNED</p><h1 class="dm-title">A smarter way<br><em>to find a table en route.</em></h1><p class="dm-lead">Choose where you’re going and what matters most. DineMap will arrange a sample set of dining stops.</p></div></section>
+    <section class="dm-section container route-layout"><form class="route-form" id="routeForm"><p class="dm-kicker">PLAN YOUR ROUTE</p><h2>Where are you headed?</h2><label class="dm-field"><span>Starting point</span><input id="routeStart" type="text" value="Park Street, Kolkata" required></label><label class="dm-field"><span>Destination</span><input id="routeEnd" type="text" value="New Town, Kolkata" required></label><label class="dm-field"><span>What should we prioritise?</span><select id="routePreference"><option value="balanced">Balanced mix</option><option value="budget">Budget friendly</option><option value="top-rated">Highest rated</option><option value="cafe">Cafés and light bites</option></select></label><label class="dm-field"><span>Maximum dining stops</span><select id="routeStops"><option value="2">2 stops</option><option value="3" selected>3 stops</option><option value="4">4 stops</option></select></label><button class="btn btn-primary" type="submit">Build my route <span>→</span></button><p class="route-note">This is a sample itinerary, not turn-by-turn navigation. No live traffic, road routing or venue availability is connected.</p></form><div class="route-output"><div class="route-output-head"><div><p class="dm-kicker">YOUR DINING ITINERARY</p><h2 id="routeTitle">Your route preview</h2></div><span class="route-status" id="routeStatus">Ready to plan</span></div><div class="route-timeline" id="routeTimeline"><div class="route-empty-state"><span>⌁</span><strong>Your food route starts here</strong><p>Enter your journey details and build a route to see suggested stops.</p></div></div><div class="route-footer" id="routeFooter" hidden><span id="routeCost"></span><button class="btn btn-secondary" type="button" id="routeReset">Reset route</button></div></div></section>
+    
+  </main>
+  <footer class="footer"><div class="container"><div class="footer-grid">
+    <div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">◉</span><span>DineMap</span></a><p>Discover Food. Explore Places.</p><small>Your guide to memorable meals and<br> wonderful places to eat.</small></div>
+    <div><h4>Explore</h4><a href="explore.html">Discover restaurants</a><a href="nearby.html">Nearby restaurants</a><a href="far-nearby.html">Far nearby</a><a href="explore-india.html">Explore India</a></div>
+    <div><h4>Features</h4><a href="budget-finder.html">Budget Finder</a><a href="smart-route.html">Smart Route</a><a href="ai-assistant.html">AI Assistant</a><a href="index.html">Homepage</a></div>
+    <div><h4>Company</h4><a href="index.html">About DineMap</a><a href="mailto:hello@dinemap.example">Contact</a></div>
+  </div><div class="footer-bottom"><span>© 2026 DineMap. All rights reserved.</span><span>Made for food lovers <b>♥</b></span></div></div></footer>
+  <dialog class="detail-dialog" id="detailDialog"><button class="dialog-close" type="button" data-close aria-label="Close">×</button><div id="dialogContent"></div></dialog>
+  <dialog class="detail-dialog auth-dialog" id="authDialog"><button class="dialog-close" type="button" data-close aria-label="Close">×</button><div class="auth-content"><span class="brand-mark">◉</span><h2 id="authTitle">Welcome to DineMap</h2><p>Save your favourite places and make every meal memorable.</p><form id="authForm"><input type="email" placeholder="Email address" aria-label="Email address" required><input type="password" placeholder="Password" aria-label="Password" required><button class="btn btn-primary" type="submit">Continue</button></form><small class="demo-note">Demo interface — account services are not connected yet.</small></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js" defer></script>
+  <script src="js/smart-route.js" defer></script>
+</body>
+</html>

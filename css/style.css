@@ -1,0 +1,6 @@
+*{box-sizing:border-box}
+:root{--green:#174f3b;--green2:#286b50;--sage:#e8f1e9;--bg:#f8faf6;--ink:#202a24;--muted:#747d75;--line:#e5eae4;--shadow:0 8px 24px rgba(31,55,40,.08)}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:#fff;color:var(--ink);font-family:"DM Sans",sans-serif;font-size:14px}
+button,input{font:inherit}
+button{cursor:pointer}
